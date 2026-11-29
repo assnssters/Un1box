@@ -124,11 +124,16 @@ struct Engine {
     decltype(&qemu_ios_audio_capture_start) audio_start = nullptr;
     decltype(&qemu_ios_audio_capture_read) audio_read = nullptr;
     decltype(&qemu_ios_audio_capture_stop) audio_stop = nullptr;
-    // Optional: an engine built before the camera tap lacks all four.
-    decltype(&qemu_ios_camera_write) camera_write = nullptr;
-    decltype(&qemu_ios_camera_flush) camera_flush = nullptr;
-    decltype(&qemu_ios_camera_sensor) camera_sensor = nullptr;
-    decltype(&qemu_ios_camera_state) camera_state = nullptr;
+    using CameraWrite = int (*)(int, const void *, uint32_t, uint32_t);
+    using CameraFlush = void (*)();
+    using CameraSensor = int (*)();
+    using CameraState = void (*)(int, uint64_t *, uint64_t *,
+                                 uint64_t *, uint32_t *, uint32_t *);
+
+    CameraWrite camera_write = nullptr;
+    CameraFlush camera_flush = nullptr;
+    CameraSensor camera_sensor = nullptr;
+    CameraState camera_state = nullptr;
     // Optional: an engine built before the microphone tap lacks all three.
     decltype(&qemu_ios_microphone_write) mic_write = nullptr;
     decltype(&qemu_ios_microphone_flush) mic_flush = nullptr;
